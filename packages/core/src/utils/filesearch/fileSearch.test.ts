@@ -10,6 +10,7 @@ import { createTmpDir, cleanupTmpDir } from '@google/gemini-cli-test-utils';
 import * as crawler from './crawler.js';
 import { GEMINI_IGNORE_FILE_NAME } from '../../config/constants.js';
 import { FileDiscoveryService } from '../../services/fileDiscoveryService.js';
+import { escapePath } from '../paths.js';
 
 describe('FileSearch', () => {
   let tmpDir: string;
@@ -747,9 +748,9 @@ describe('FileSearch', () => {
     await fileSearch.initialize();
 
     // Search for the file using a pattern that contains special characters.
-    // The `unescapePath` function should handle the escaped path correctly.
+    // Use shared escaping logic so the input is valid across platforms.
     const results = await fileSearch.search(
-      'src/file with \\(special\\) chars.txt',
+      escapePath('src/file with (special) chars.txt'),
     );
 
     expect(results).toEqual(['src/file with (special) chars.txt']);
